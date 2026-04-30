@@ -1,0 +1,59 @@
+@use './styles/variables' as *;
+
+// ---------------------------------------------------------------------------
+// Game screen – full-viewport fixed layout
+// ---------------------------------------------------------------------------
+
+.game-screen {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  width: 100dvw;
+  height: 100dvh;
+  overflow: hidden;
+  background: #000;
+}
+
+// ---------------------------------------------------------------------------
+// Main area – felt table
+// ---------------------------------------------------------------------------
+
+.game-main {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  background-repeat: repeat;
+}
+
+// ---------------------------------------------------------------------------
+// Wheel section (left column)
+// ---------------------------------------------------------------------------
+
+.game-main__wheel {
+  overflow: hidden;
+  position: relative;
+  // A semi-transparent dark overlay at the bottom to blend with the HUD
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+    pointer-events: none;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Board section (right column)
+// ---------------------------------------------------------------------------
+
+.game-main__board {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 8px 16px 8px 4px;
+}
