@@ -277,7 +277,7 @@ export function BettingBoard() {
           <OutsideBetCell
             key={colId}
             boardId={colId}
-            label="2to1"
+            label="2 to 1"
             bet={bet(colId)}
             className="board-cell--2to1"
           />
