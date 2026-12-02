@@ -1,0 +1,130 @@
+@use '../styles/variables' as *;
+
+// ---------------------------------------------------------------------------
+// Outer wrapper — controls what portion of the wheel is visible
+// ---------------------------------------------------------------------------
+
+.roulette-wheel {
+  // Section takes the full height of the main area
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; // push wheel toward the right edge of the column
+  overflow: hidden;
+  position: relative;
+}
+
+// ---------------------------------------------------------------------------
+// Square frame that holds all the layered assets
+// ---------------------------------------------------------------------------
+
+.roulette-wheel__frame {
+  position: relative;
+  // Wheel diameter – large enough to fill most of the section
+  width: 520px;
+  height: 520px;
+  flex-shrink: 0;
+  // Shift left so the left ~40% is clipped by the parent's overflow:hidden
+  margin-right: -100px;
+}
+
+// ---------------------------------------------------------------------------
+// Shared layer positioning
+// ---------------------------------------------------------------------------
+
+%layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+// ---------------------------------------------------------------------------
+// Individual layers
+// ---------------------------------------------------------------------------
+
+.roulette-wheel__bg {
+  @extend %layer;
+  z-index: 1;
+  object-fit: contain;
+}
+
+.roulette-wheel__rotor {
+  @extend %layer;
+  z-index: 2;
+  will-change: transform;
+  transform-origin: center center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.roulette-wheel__spinner {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+// SVG number overlay sits on top of the spinner image inside the rotor div
+.roulette-wheel__numbers {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.roulette-wheel__number-text {
+  font-family: $font-ui;
+  font-weight: 700;
+}
+
+.roulette-wheel__center {
+  @extend %layer;
+  z-index: 3;
+  object-fit: contain;
+  // Centre cap is smaller than the full frame
+  inset: 35%;
+  width: 30%;
+  height: 30%;
+}
+
+.roulette-wheel__tint {
+  @extend %layer;
+  z-index: 4;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+// ---------------------------------------------------------------------------
+// Ball
+// ---------------------------------------------------------------------------
+
+.roulette-wheel__ball {
+  position: absolute;
+  z-index: 5;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  // Default static position – top edge, horizontally centred
+  top: 7%;
+  left: calc(50% - 10px);
+  transform-origin: center 242px; // orbits around wheel centre
+  pointer-events: none;
+}
+
+// While spinning, rotate the ball continuously (counter to rotor for realism)
+.roulette-wheel__ball--spinning {
+  animation: ball-orbit 0.6s linear infinite;
+}
+
+@keyframes ball-orbit {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}

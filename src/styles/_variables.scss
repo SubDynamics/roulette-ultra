@@ -1,0 +1,66 @@
+// ============================================================
+// Design tokens for Surly Roulette
+// ============================================================
+
+// ------------------------------------
+// Colour palette
+// ------------------------------------
+
+/// Felt green used as the main table background.
+$color-felt-green: #1a5c2a;
+
+/// Lighter felt green for hover/active states.
+$color-felt-light: #236835;
+
+/// Near-black header background.
+$color-header-bg: #0a0a0a;
+
+/// Dark wood/brown HUD bar background.
+$color-hud-bg: #1a1008;
+
+/// Standard roulette red pocket colour.
+$color-cell-red: #8b0000;
+
+/// Standard roulette black pocket colour.
+$color-cell-black: #111111;
+
+/// Standard roulette zero pocket colour (green).
+$color-cell-green: #005a00;
+
+/// White border used on cells and buttons.
+$color-border-light: rgba(255, 255, 255, 0.55);
+
+/// Wallet / bet value display colour (golden yellow).
+$color-value-gold: #f5c518;
+
+/// Payout display colour (bright green).
+$color-value-payout: #00e676;
+
+/// General white label text.
+$color-text-white: #ffffff;
+
+// ------------------------------------
+// Typography
+// ------------------------------------
+
+/// Display font family (registered via @font-face in index.css).
+$font-display: 'MedulaOne', system-ui, sans-serif;
+
+/// General UI sans-serif font.
+$font-ui: system-ui, 'Segoe UI', Roboto, sans-serif;
+
+// ------------------------------------
+// Chip selector
+// ------------------------------------
+
+$chip-selector-size: 56px;
+
+// ------------------------------------
+// Board cell sizing
+// ------------------------------------
+
+/// Minimum width of a number cell.
+$cell-min-w: 44px;
+
+/// Height of a number cell.
+$cell-h: 46px;
